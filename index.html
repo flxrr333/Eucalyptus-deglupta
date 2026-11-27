@@ -1,0 +1,499 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ยูคาลิปตัสสีรุ้ง</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;700&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#111111; --ink2:#1b1b1b; --ink3:#242424; --paper:#FFFFFF; --paper2:#F4F4F2; --muted:#9a9a9a; --muted-d:#5a5a5a;
+  --g:#4CAF50; --b:#2196F3; --p:#7E57C2; --o:#FF7043; --r:#A1402C;
+  --rainbow:linear-gradient(90deg,var(--g),var(--b),var(--p),var(--o),var(--r));
+  --radius:8px; --shadow:0 8px 30px rgba(0,0,0,.18);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"IBM Plex Sans Thai","Inter",system-ui,sans-serif;background:var(--ink);color:var(--paper);line-height:1.75;font-size:17px;overflow-x:hidden}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+section{padding:120px 0}
+.dark{background:var(--ink);color:var(--paper)}
+.light{background:var(--paper2);color:var(--ink)}
+h1{font-size:clamp(2.4rem,6vw,4.4rem);line-height:1.15;font-weight:700;letter-spacing:-.01em}
+h2{font-size:clamp(1.8rem,4vw,2.8rem);line-height:1.25;font-weight:700;margin-bottom:20px}
+h3{font-size:1.25rem;font-weight:700;margin-bottom:8px}
+.eyebrow{font-family:Inter,sans-serif;font-size:.8rem;letter-spacing:.18em;text-transform:uppercase;font-weight:600;color:var(--muted);margin-bottom:14px;display:inline-block}
+.light .eyebrow{color:var(--muted-d)}
+.grad{background:var(--rainbow);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{font-size:1.15rem;max-width:620px;opacity:.85}
+.bar{height:4px;width:72px;background:var(--rainbow);border-radius:2px;margin-bottom:24px}
+em.sci{font-family:Inter,sans-serif;font-style:italic}
+.btn{display:inline-block;padding:14px 28px;border-radius:var(--radius);font-weight:700;color:#fff;text-decoration:none;background:var(--rainbow);background-size:200% 100%;transition:background-position .5s,transform .2s;border:0;cursor:pointer;font:inherit;font-weight:700}
+.btn:hover{background-position:100% 0;transform:translateY(-2px)}
+.btn.ghost{background:transparent;border:1px solid currentColor;color:inherit}
+
+/* reveal */
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .8s ease,transform .8s ease}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+
+/* hero */
+.hero{min-height:100vh;display:flex;align-items:center;padding:80px 0}
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:center}
+.hero p.lead{margin:24px 0 36px}
+.trunk{width:100%;aspect-ratio:3/4;border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden}
+.trunk svg{width:100%;height:100%;display:block}
+
+/* cards */
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:48px}
+.card{position:relative;background:#fff;border:1px solid #e3e3e0;border-radius:var(--radius);padding:32px 28px;box-shadow:0 2px 10px rgba(0,0,0,.05);overflow:hidden;transition:transform .3s,box-shadow .3s;min-height:290px}
+.card:hover,.card:focus-within{transform:translateY(-6px);box-shadow:0 16px 40px rgba(0,0,0,.12)}
+.card .icon{width:52px;height:52px;border-radius:8px;display:grid;place-items:center;margin-bottom:20px;background:var(--ink)}
+.card .icon svg{width:28px;height:28px}
+.card p{color:#444}
+.card .secret{position:absolute;inset:0;padding:28px;color:#fff;display:flex;flex-direction:column;justify-content:flex-end;opacity:0;transition:opacity .4s}
+.card:hover .secret,.card:focus .secret,.card.open .secret{opacity:1}
+.card .secret b{font-size:.8rem;letter-spacing:.15em;text-transform:uppercase;opacity:.8;font-family:Inter}
+.hint{font-size:.85rem;color:var(--muted-d);margin-top:14px}
+
+/* split */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center;margin-top:80px}
+.split:first-of-type{margin-top:40px}
+.split.rev .txt{order:2}
+.split p{opacity:.85;margin-bottom:14px}
+.fig{background:var(--ink2);border:1px solid #2c2c2c;border-radius:var(--radius);padding:28px;box-shadow:var(--shadow)}
+.fig svg{width:100%;height:auto;display:block}
+.fig figcaption{font-size:.85rem;color:var(--muted);margin-top:12px}
+.note{border-left:3px solid;border-image:var(--rainbow) 1;padding:4px 0 4px 16px;margin-top:18px;font-size:.95rem;opacity:.9}
+
+/* timeline */
+.steps{list-style:none;margin-top:48px;display:grid;gap:16px}
+.step{display:grid;grid-template-columns:64px 1fr 120px;gap:20px;align-items:center;background:#fff;border:1px solid #e3e3e0;border-radius:var(--radius);padding:20px 24px;transition:box-shadow .3s,transform .3s}
+.step.active{box-shadow:0 10px 30px rgba(0,0,0,.12);transform:scale(1.015)}
+.num{font-family:Inter;font-weight:800;font-size:1.6rem;width:52px;height:52px;border-radius:50%;display:grid;place-items:center;color:#fff}
+.step p{color:#444;font-size:.97rem}
+.chip{height:48px;border-radius:6px}
+.slider-box{margin-top:56px;background:var(--ink);color:#fff;border-radius:var(--radius);padding:36px;display:grid;grid-template-columns:200px 1fr;gap:36px;align-items:center;box-shadow:var(--shadow)}
+.patch{width:200px;height:200px;border-radius:8px;transition:background-color .15s;position:relative;overflow:hidden}
+.patch::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(95deg,rgba(255,255,255,.07) 0 2px,transparent 2px 9px)}
+input[type=range]{width:100%;-webkit-appearance:none;appearance:none;height:10px;border-radius:5px;background:var(--rainbow);outline:none;margin:20px 0 8px}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;border-radius:50%;background:#fff;border:3px solid #111;cursor:grab;box-shadow:0 2px 8px rgba(0,0,0,.4)}
+input[type=range]::-moz-range-thumb{width:24px;height:24px;border-radius:50%;background:#fff;border:3px solid #111;cursor:grab}
+input[type=range]:focus-visible{outline:2px solid #fff;outline-offset:6px}
+.ticks{display:flex;justify-content:space-between;font-size:.78rem;color:var(--muted);font-family:Inter}
+.stage-name{font-size:1.4rem;font-weight:700}
+.stage-desc{color:#ccc;font-size:.95rem;min-height:3.4em}
+
+/* gene */
+.gene-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:40px}
+.gcard{background:var(--ink2);border:1px solid #2c2c2c;border-radius:var(--radius);padding:28px;box-shadow:0 6px 24px rgba(0,0,0,.3)}
+.gcard p{color:#c8c8c8}
+.gcard .tag{font-family:Inter;font-size:.75rem;font-weight:600;letter-spacing:.12em;color:#111;padding:3px 10px;border-radius:4px;display:inline-block;margin-bottom:14px}
+.myth{margin-top:40px;display:grid;grid-template-columns:1fr 1fr;gap:0;border-radius:var(--radius);overflow:hidden;border:1px solid #2c2c2c}
+.myth div{padding:24px 28px}
+.myth .no{background:#1a1a1a;color:#aaa}
+.myth .yes{background:#202020}
+.myth strong{display:block;margin-bottom:6px;font-family:Inter;font-size:.8rem;letter-spacing:.15em}
+.evo{margin-top:72px;display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.evo .gcard h3{font-size:1.05rem}
+.map{margin-top:28px}
+
+/* photos + range */
+.photos{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:20px;margin-top:48px}
+.photo{margin:0;background:#fff;border:1px solid #e3e3e0;border-radius:var(--radius);overflow:hidden;box-shadow:0 2px 10px rgba(0,0,0,.06)}
+.photo img{width:100%;aspect-ratio:3/4;object-fit:cover;display:block;background:#ddd}
+.photo figcaption{padding:14px 16px;font-size:.88rem;color:#333}
+.photo small{display:block;color:#777;font-size:.75rem;margin-top:4px}
+.photo small a{color:inherit}
+.places{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:56px}
+.place{background:#fff;border:1px solid #e3e3e0;border-radius:var(--radius);padding:28px;box-shadow:0 2px 10px rgba(0,0,0,.05)}
+.place ul{list-style:none;margin-top:12px}
+.place li{padding:10px 0;border-top:1px solid #eee;display:flex;gap:12px}
+.place li:first-child{border-top:0}
+.place li b{min-width:110px}
+.place .tag{font-family:Inter;font-size:.75rem;font-weight:600;letter-spacing:.12em;color:#fff;padding:3px 10px;border-radius:4px;display:inline-block;margin-bottom:10px}
+@media (max-width:900px){.photos,.places{grid-template-columns:1fr}.photo img{aspect-ratio:4/3}}
+
+.photo .ph{aspect-ratio:3/4;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:20px;text-align:center;color:#fff;background:linear-gradient(135deg,#4CAF50,#2196F3,#7E57C2,#FF7043,#A1402C);font-weight:600}
+.photo .ph a{color:#fff;text-decoration:underline}
+@media (max-width:900px){.photo .ph{aspect-ratio:4/3}}
+/* quiz */
+.quiz{max-width:760px;margin:40px auto 0}
+.q{background:#fff;border:1px solid #e3e3e0;border-radius:var(--radius);padding:28px;margin-bottom:20px;box-shadow:0 2px 10px rgba(0,0,0,.05)}
+.q h3{margin-bottom:16px}
+.opts{display:flex;flex-wrap:wrap;gap:10px}
+.opt{font:inherit;padding:10px 18px;border-radius:6px;border:1px solid #d0d0cc;background:#fafaf8;cursor:pointer;display:flex;align-items:center;gap:8px;transition:border-color .2s,background .2s}
+.opt:hover{border-color:#111}
+.opt .dot{width:14px;height:14px;border-radius:50%}
+.opt.right{border-color:var(--g);background:#ecf7ed}
+.opt.wrong{border-color:var(--o);background:#fff1ec}
+.ans{margin-top:14px;font-size:.95rem;color:#333;display:none}
+.ans.show{display:block}
+.score{text-align:center;font-weight:700;margin-top:12px;min-height:1.6em}
+
+/* final CTA */
+.final{text-align:center;position:relative;overflow:hidden}
+.final::before{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:var(--rainbow)}
+.final p.lead{margin:20px auto 36px}
+.final .row{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.toast{margin-top:18px;font-size:.9rem;color:var(--muted);min-height:1.4em}
+footer{padding:40px 0;font-size:.82rem;color:#777;border-top:1px solid #222;background:var(--ink)}
+footer p{max-width:780px}
+
+@media (max-width:900px){
+  section{padding:84px 0}
+  .hero .wrap,.split,.gene-grid,.myth,.evo{grid-template-columns:1fr}
+  .hero .wrap{gap:40px}
+  .trunk{max-width:360px;aspect-ratio:4/5;margin:0 auto}
+  .grid3{grid-template-columns:1fr}
+  .split.rev .txt{order:0}
+  .split{gap:32px;margin-top:64px}
+  .slider-box{grid-template-columns:1fr;padding:24px}
+  .patch{width:100%;height:120px}
+  .step{grid-template-columns:52px 1fr;padding:18px}
+  .step .chip{grid-column:1/-1;height:12px}
+}
+@media (max-width:480px){.wrap{padding:0 16px}body{font-size:16px}}
+</style>
+</head>
+<body>
+
+<!-- 1. HERO -->
+<header class="hero dark" id="top">
+  <div class="wrap">
+    <div class="reveal">
+      <span class="eyebrow">Rainbow Eucalyptus · <em class="sci">Eucalyptus deglupta</em></span>
+      <h1>ต้นไม้ที่ระบายสีด้วย <span class="grad">“เวลา”</span><br>ไม่ใช่สี</h1>
+      <p class="lead">ลำต้นเขียว ฟ้า ม่วง ส้ม แดง อยู่บนต้นเดียวกัน ไม่มีใครเอาสีไปทา และต้นไม้ก็ไม่ได้มีเม็ดสีรุ้งซ่อนอยู่ แต่ละแถบสีคือเปลือกที่ลอกออกมาคนละเวลา แล้วค่อยๆ เปลี่ยนสีไปตามอายุ</p>
+      <a class="btn" href="#pillars">เลื่อนลงไปดูกัน ↓</a>
+    </div>
+    <div class="trunk reveal" aria-label="ภาพกราฟิกลายเปลือกยูคาลิปตัสสีรุ้ง">
+      <svg viewBox="0 0 300 400" preserveAspectRatio="xMidYMid slice" role="img" aria-hidden="true">
+        <defs>
+          <filter id="tex"><feTurbulence type="fractalNoise" baseFrequency="0.012 0.09" numOctaves="3" seed="7"/><feDisplacementMap in="SourceGraphic" scale="34"/></filter>
+          <filter id="grain"><feTurbulence type="fractalNoise" baseFrequency="0.9 0.03" numOctaves="2" seed="3"/><feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .16 0"/></filter>
+          <linearGradient id="shade" x1="0" x2="1"><stop offset="0" stop-color="#000" stop-opacity=".45"/><stop offset=".35" stop-color="#000" stop-opacity="0"/><stop offset=".7" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".5"/></linearGradient>
+        </defs>
+        <rect width="300" height="400" fill="#A1402C"/>
+        <g filter="url(#tex)" id="strips"></g>
+        <rect width="300" height="400" filter="url(#grain)"/>
+        <rect width="300" height="400" fill="url(#shade)"/>
+      </svg>
+    </div>
+  </div>
+</header>
+
+<!-- 2. PILLARS -->
+<section class="light" id="pillars">
+  <div class="wrap">
+    <div class="reveal">
+      <span class="eyebrow">3 เสาหลัก</span>
+      <div class="bar"></div>
+      <h2>ความลับของสีรุ้ง มี 3 อย่าง</h2>
+      <p class="lead">ต้องมีครบทั้งสามอย่าง เปลือกถึงจะออกมาเป็นสีรุ้งแบบนี้</p>
+    </div>
+    <div class="grid3">
+      <article class="card reveal" tabindex="0">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="#4CAF50" stroke-width="2" stroke-linecap="round"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M5.6 5.6l2.8 2.8M15.6 15.6l2.8 2.8M5.6 18.4l2.8-2.8M15.6 8.4l2.8-2.8"/><circle cx="12" cy="12" r="3"/></svg></div>
+        <h3>เปลือกไม้ที่สังเคราะห์แสงได้</h3>
+        <p>เปลือกชั้นในที่เพิ่งโผล่ออกมามีคลอโรฟิลล์ จึงเป็นสีเขียวสดเหมือนใบไม้</p>
+        <div class="secret" style="background:linear-gradient(160deg,#2e7d32,#4CAF50)"><b>รู้หรือไม่</b><p style="color:#fff">ต้นไม้หลายชนิดมีคลอโรฟิลล์ใต้เปลือกนอก (เช่น แอสเพน) แต่ในยูคาลิปตัสสีรุ้ง ชั้นนี้โผล่ออกมาให้เห็นตรงๆ ตอนเปลือกนอกลอกหลุด</p></div>
+      </article>
+      <article class="card reveal" tabindex="0">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="#2196F3" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
+        <h3>สีที่เปลี่ยนตามอายุ</h3>
+        <p>ยิ่งเปลือกโดนอากาศนานเท่าไร สีก็ยิ่งเข้มขึ้น จากเขียวไปฟ้า ม่วง ส้ม จนเป็นแดงน้ำตาล</p>
+        <div class="secret" style="background:linear-gradient(160deg,#2196F3,#7E57C2,#FF7043)"><b>รู้หรือไม่</b><p style="color:#fff">ถ้าถ่ายรูปเปลือกหย่อมเดียวทุกวัน คุณจะได้วิดีโอ time-lapse ที่สีค่อยๆ เข้มขึ้นภายในเวลาประมาณหลายสัปดาห์ถึงหลายเดือน</p></div>
+      </article>
+      <article class="card reveal" tabindex="0">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="#7E57C2" stroke-width="2" stroke-linecap="round"><path d="M7 3c0 6 10 6 10 12s-10 6-10 6M17 3c0 6-10 6-10 12s10 6 10 6"/><path d="M8.5 7h7M8.5 17h7M10 12h4"/></svg></div>
+        <h3>ยีนที่อยู่เบื้องหลัง</h3>
+        <p>ไม่มี “ยีนสีรุ้ง” โดยตรง สิ่งที่ยีนควบคุมคือการทำงานของเปลือก แล้วสีรุ้งก็ตามมาเอง</p>
+        <div class="secret" style="background:linear-gradient(160deg,#FF7043,#A1402C)"><b>รู้หรือไม่</b><p style="color:#fff">ปัจจุบันนักวิทยาศาสตร์ยังไม่ได้ระบุว่ายีนตัวไหนทำให้เปลือกยูคาลิปตัสสีรุ้งลอกเป็นหย่อม เป็นคำถามที่ยังรอคนมาหาคำตอบ</p></div>
+      </article>
+    </div>
+    <p class="hint reveal">💡 วางเมาส์บนการ์ด (หรือแตะบนมือถือ) เพื่อเปิดเกร็ดความรู้</p>
+  </div>
+</section>
+
+<!-- 3. EXPLAINER -->
+<section class="dark" id="how">
+  <div class="wrap">
+    <div class="reveal">
+      <span class="eyebrow">เจาะลึกกลไก</span>
+      <div class="bar"></div>
+      <h2>สีรุ้งเกิดขึ้นได้ยังไง</h2>
+    </div>
+
+    <div class="split">
+      <div class="txt reveal">
+        <h3 style="font-size:1.6rem">ทำไมเปลือกชั้นในถึง “เขียว”</h3>
+        <p>ต้นไม้ส่วนใหญ่มีเปลือกนอกหนาที่ตายแล้วเป็นสีน้ำตาลเทาห่อหุ้มลำต้นไว้ แต่ยูคาลิปตัสสีรุ้งผลัดเปลือกนอกออกเป็นแผ่นบางๆ ตลอดปี</p>
+        <p>เนื้อเยื่อที่โผล่ออกมาใต้เปลือกนั้นยังมีชีวิตอยู่และมี <strong>คลอโรฟิลล์</strong> สีเขียวสดเลยเป็นสีแรกที่เราเห็น นักพฤกษศาสตร์เรียกการสังเคราะห์แสงในลำต้นแบบนี้ว่า <em>stem/bark photosynthesis</em></p>
+        <p class="note">ช่วงที่เป็นสีเขียวคือช่วงที่เปลือกอายุน้อยที่สุด</p>
+      </div>
+      <figure class="fig reveal">
+        <svg viewBox="0 0 400 260" role="img" aria-label="ภาพตัดขวางเปลือกไม้">
+          <rect x="0" y="0" width="400" height="260" fill="#1b1b1b"/>
+          <rect x="20" y="40" width="360" height="60" rx="4" fill="#A1402C"/>
+          <path d="M150 40 Q200 10 260 40 L260 100 L150 100Z" fill="#1b1b1b"/>
+          <path d="M150 40 Q200 0 265 28" stroke="#A1402C" stroke-width="6" fill="none" stroke-linecap="round"/>
+          <rect x="20" y="100" width="360" height="50" fill="#4CAF50"/>
+          <g fill="#2e7d32">
+            <circle cx="60" cy="125" r="5"/><circle cx="110" cy="118" r="5"/><circle cx="170" cy="130" r="5"/><circle cx="230" cy="120" r="5"/><circle cx="290" cy="128" r="5"/><circle cx="345" cy="120" r="5"/>
+          </g>
+          <rect x="20" y="150" width="360" height="80" fill="#c9b48a"/>
+          <g stroke="#a8936a" stroke-width="1.5"><line x1="20" y1="170" x2="380" y2="170"/><line x1="20" y1="190" x2="380" y2="190"/><line x1="20" y1="210" x2="380" y2="210"/></g>
+          <g font-family="IBM Plex Sans Thai,sans-serif" font-size="13" fill="#fff">
+            <text x="276" y="26">เปลือกเก่าลอกออก</text>
+            <text x="30" y="76">เปลือกนอก (แก่)</text>
+            <text x="30" y="145" fill="#0b2a0d">ชั้นที่มีคลอโรฟิลล์ ●</text>
+            <text x="30" y="222" fill="#3d3220">เนื้อไม้</text>
+          </g>
+        </svg>
+        <figcaption>ภาพอย่างง่าย: เมื่อเปลือกนอกลอก ชั้นที่มีคลอโรฟิลล์ก็โผล่ออกมา</figcaption>
+      </figure>
+    </div>
+
+    <div class="split rev">
+      <div class="txt reveal">
+        <h3 style="font-size:1.6rem">ลอกไม่พร้อมกัน = หลายสีในเวลาเดียวกัน</h3>
+        <p>ยูคาลิปตัสสีรุ้งไม่ได้ลอกเปลือกทั้งต้นในทีเดียว มันลอกออกเป็น <strong>หย่อมๆ แถบๆ</strong> คนละช่วงเวลา หย่อมนี้เพิ่งลอกเมื่อวาน หย่อมข้างๆ ลอกไปตั้งแต่เดือนที่แล้ว</p>
+        <p>เมื่อแต่ละหย่อม “อายุ” ไม่เท่ากัน สีก็อยู่คนละขั้น ลำต้นเลยดูเหมือนโดนระบายสีรุ้งไว้ ทั้งที่จริงๆ แล้วเรากำลังดู <strong>ไทม์ไลน์หลายช่วงเวลาบนพื้นผิวเดียว</strong></p>
+        <p class="note">สรุป: สีรุ้ง = จังหวะการลอกเปลือก + การเปลี่ยนแปลงของเม็ดสีเมื่อโดนอากาศ ไม่ใช่เม็ดสีรุ้งที่ติดถาวร</p>
+      </div>
+      <figure class="fig reveal">
+        <svg viewBox="0 0 400 260" role="img" aria-label="แผนภาพหย่อมเปลือกที่อายุต่างกัน">
+          <rect width="400" height="260" fill="#1b1b1b"/>
+          <g font-family="Inter,sans-serif" font-size="12" fill="#fff" font-weight="600">
+            <path d="M20 20 h120 v90 q-60 20 -120 0z" fill="#A1402C"/><text x="40" y="70">อายุมาก</text>
+            <path d="M140 20 h120 v60 q-50 40 -120 30z" fill="#4CAF50"/><text x="170" y="60">เพิ่งลอก</text>
+            <path d="M260 20 h120 v110 q-60 -10 -120 -50z" fill="#7E57C2"/><text x="300" y="70">กลางๆ</text>
+            <path d="M20 110 q60 20 120 0 l0 130 h-120z" fill="#2196F3"/><text x="40" y="180">ไม่กี่วัน</text>
+            <path d="M140 110 q70 10 120 -30 q60 40 120 50 v110 h-240z" fill="#FF7043"/><text x="230" y="190">ค่อนข้างแก่</text>
+          </g>
+        </svg>
+        <figcaption>ผิวลำต้นหนึ่งจุด = หลายหย่อม หลายอายุ หลายสี</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- 4. TIMELINE -->
+<section class="light" id="timeline">
+  <div class="wrap">
+    <div class="reveal">
+      <span class="eyebrow">Time-lapse ของเปลือก 1 หย่อม</span>
+      <div class="bar"></div>
+      <h2>ชีวิตของเปลือกหนึ่งหย่อม</h2>
+      <p class="lead">ลำดับสีที่มักมีคนบันทึกไว้ เปลือกแต่ละหย่อมจะค่อยๆ ไล่ไปตามขั้นตอนนี้ ลองลากสไลเดอร์ด้านล่างเพื่อเร่งเวลาดู</p>
+    </div>
+    <ol class="steps" id="steps">
+      <li class="step reveal"><span class="num" style="background:#4CAF50">1</span><div><h3>เปลือกใหม่โผล่ → เขียวสด</h3><p>เปลือกนอกเก่าลอกออก เนื้อเยื่อใต้เปลือกที่มีคลอโรฟิลล์โผล่ออกมาให้เห็น</p></div><span class="chip" style="background:#4CAF50"></span></li>
+      <li class="step reveal"><span class="num" style="background:#2196F3">2</span><div><h3>โดนอากาศและแสง → อมฟ้า</h3><p>ผิวเปลือกเริ่มเปลี่ยนเมื่อโดนอากาศและแดด สีเขียวเริ่มกลายเป็นเขียวอมฟ้า</p></div><span class="chip" style="background:#2196F3"></span></li>
+      <li class="step reveal"><span class="num" style="background:#7E57C2">3</span><div><h3>คลอโรฟิลล์ลดลง → ม่วง</h3><p>เมื่อคลอโรฟิลล์ค่อยๆ สลายตัว สีของสารอื่นๆ ในเปลือกก็เริ่มเห็นชัดขึ้น</p></div><span class="chip" style="background:#7E57C2"></span></li>
+      <li class="step reveal"><span class="num" style="background:#FF7043">4</span><div><h3>ออกซิเดชัน + แทนนิน → ส้ม</h3><p>สารประกอบพวกแทนนินในเปลือกทำปฏิกิริยากับออกซิเจน สีจึงอุ่นขึ้นเป็นส้ม</p></div><span class="chip" style="background:#FF7043"></span></li>
+      <li class="step reveal"><span class="num" style="background:#A1402C">5</span><div><h3>แก่เต็มที่ → แดงน้ำตาล แล้ววนใหม่</h3><p>เปลือกกลายเป็นสีแดงน้ำตาลเข้ม แห้ง แล้วลอกออกไปเผยเปลือกเขียวชั้นใหม่ วงจรเริ่มใหม่อีกครั้ง</p></div><span class="chip" style="background:#A1402C"></span></li>
+    </ol>
+
+    <div class="slider-box reveal">
+      <div class="patch" id="patch" aria-hidden="true"></div>
+      <div>
+        <span class="eyebrow">ลองเลย</span>
+        <h3 style="font-size:1.5rem">เร่งอายุเปลือกไม้</h3>
+        <label for="age" class="stage-desc" style="display:block;min-height:auto">ลากเพื่อเร่งเวลาให้เปลือกหย่อมนี้แก่ขึ้น</label>
+        <input type="range" id="age" min="0" max="100" value="0" aria-describedby="stageName">
+        <div class="ticks"><span>วันแรก</span><span>แก่ ใกล้ลอก</span></div>
+        <p class="stage-name" id="stageName" aria-live="polite" style="margin-top:18px">① เขียวสด</p>
+        <p class="stage-desc" id="stageDesc">เปลือกเพิ่งลอก มีคลอโรฟิลล์เต็มที่</p>
+      </div>
+    </div>
+    <p class="hint reveal">ระยะเวลาจริงของแต่ละช่วงแตกต่างกันไปตามสภาพอากาศและแต่ละต้น สไลเดอร์นี้แสดงแค่ลำดับสี ไม่ได้บอกจำนวนวันที่แน่นอน</p>
+  </div>
+</section>
+
+<!-- 5. GENES / EVOLUTION -->
+<section class="dark" id="genes">
+  <div class="wrap">
+    <div class="reveal">
+      <span class="eyebrow">ยีน · DNA · วิวัฒนาการ</span>
+      <div class="bar"></div>
+      <h2>DNA ไม่ได้ “วาด” สีรุ้ง<br><span class="grad">แต่มันเขียนกฎของเปลือก</span></h2>
+      <p class="lead">DNA เปรียบเหมือนคู่มือที่บอกเซลล์ว่าต้องสร้างโปรตีนอะไร เมื่อไร และที่ไหน สีรุ้งเป็นผลลัพธ์ที่เกิดขึ้นเมื่อกฎหลายข้อทำงานร่วมกัน</p>
+    </div>
+
+    <div class="myth reveal">
+      <div class="no"><strong>✕ เข้าใจผิด</strong>มียีนสร้างเม็ดสีฟ้า ยีนสร้างเม็ดสีม่วง ฯลฯ แล้วต้นไม้ก็ใช้มันทาสีลำต้น</div>
+      <div class="yes"><strong class="grad">✓ ที่จริงแล้ว</strong>ยีนควบคุม “กระบวนการ” ของเปลือก แล้ว “เวลา” กับ “อากาศ” เป็นตัวจัดการเรื่องสีที่เหลือ</div>
+    </div>
+
+    <div class="gene-grid">
+      <div class="gcard reveal">
+        <span class="tag" style="background:#4CAF50">กฎข้อ ก</span>
+        <h3>สร้างคลอโรฟิลล์ในเปลือก</h3>
+        <p>ยีนที่ใช้สร้างคลอโรฟิลล์มีอยู่ในทุกเซลล์พืช แต่จะเปิดใช้งานในเนื้อเยื่อไหนก็ขึ้นกับการควบคุมยีน ในยูคาลิปตัสสีรุ้ง เนื้อเยื่อใต้เปลือกมีคลอโรฟิลล์มากพอให้เห็นสีเขียวชัดเจน</p>
+      </div>
+      <div class="gcard reveal">
+        <span class="tag" style="background:#FF7043">กฎข้อ ข</span>
+        <h3>ลอกเปลือกเป็นหย่อม</h3>
+        <p>ยูคาลิปตัสหลายชนิดผลัดเปลือก (กลุ่มที่เรียกว่า gum) รูปแบบที่ลอกเป็นแผ่นเล็กๆ ไม่พร้อมกันคือสิ่งที่ทำให้หลายสีอยู่ด้วยกันได้ ลักษณะนี้ถ่ายทอดทางพันธุกรรม แม้ว่ายังไม่มีการระบุยีนที่ควบคุมแน่ชัด</p>
+      </div>
+    </div>
+
+    <div class="reveal" style="margin-top:80px">
+      <h3 style="font-size:1.6rem">มุมวิวัฒนาการ: ยูคาลิปตัสที่ “หนีออกจากออสเตรเลีย”</h3>
+      <p style="opacity:.85;max-width:760px;margin-top:10px">ยูคาลิปตัสเกือบทุกชนิดมีถิ่นกำเนิดในออสเตรเลีย แต่ <em class="sci">E. deglupta</em> ขึ้นตามธรรมชาติในป่าฝนเขตร้อนของนิวกินี นิวบริเตน สุลาเวสี เกาะเซรัม และมินดาเนา (ฟิลิปปินส์) เป็นยูคาลิปตัสชนิดเดียวที่ถิ่นอาศัยตามธรรมชาติขึ้นไปถึงซีกโลกเหนือ</p>
+    </div>
+    <div class="evo">
+      <div class="gcard reveal"><h3>🌧️ ป่าฝน ชื้น แสงน้อย</h3><p>นักวิทยาศาสตร์คาดว่าเปลือกที่สังเคราะห์แสงได้ <strong>อาจ</strong> ช่วยให้ต้นไม้ได้พลังงานเพิ่ม หรือช่วยนำ CO₂ ที่ลำต้นปล่อยออกมากลับไปใช้ใหม่</p></div>
+      <div class="gcard reveal"><h3>🐜 สลัดผู้บุกรุกทิ้ง</h3><p>การลอกเปลือกบ่อยๆ <strong>อาจ</strong> ช่วยกำจัดมอส ไลเคน ไม้เลื้อย และแมลงที่เกาะอยู่ ในป่าฝนที่มีพวกนี้เยอะมาก</p></div>
+      <div class="gcard reveal"><h3>🚀 โตเร็วมาก</h3><p>เป็นต้นไม้ที่โตเร็วและสูงได้ประมาณ 60 เมตรขึ้นไป ลำต้นที่ขยายตัวเร็วต้องสลัดเปลือกเก่าออกอยู่เรื่อยๆ</p></div>
+    </div>
+    <p class="hint reveal" style="color:#888">ข้อดีด้านวิวัฒนาการข้างต้นเป็นสมมติฐานที่สมเหตุสมผล ยังไม่ได้รับการพิสูจน์อย่างสมบูรณ์สำหรับชนิดนี้</p>
+  </div>
+</section>
+
+<!-- REAL PHOTOS + RANGE -->
+<section class="light" id="real">
+  <div class="wrap">
+    <div class="reveal">
+      <span class="eyebrow">ของจริง</span>
+      <div class="bar"></div>
+      <h2>ต้นจริงหน้าตาเป็นแบบนี้</h2>
+      <p class="lead">ภาพถ่ายจริงจาก Wikimedia Commons ใช้ภายใต้สัญญาอนุญาต Creative Commons (ระบุชื่อผู้ถ่ายไว้ใต้ภาพ)</p>
+    </div>
+    <div class="photos">
+      <figure class="photo reveal">
+        <img loading="lazy" referrerpolicy="no-referrer" src="picture/Rainbow_eucalyptus_at_the_Washington_SyCip_Park%20(1).jpg" data-remote="https://upload.wikimedia.org/wikipedia/commons/thumb/b/b2/Rainbow_eucalyptus_at_the_Washington_SyCip_Park.jpg/960px-Rainbow_eucalyptus_at_the_Washington_SyCip_Park.jpg" alt="ลำต้นยูคาลิปตัสสีรุ้งที่สวน Washington SyCip ฟิลิปปินส์">
+        <figcaption>ลำต้นที่สวน Washington SyCip Park เมืองมากาตี ฟิลิปปินส์
+          <small>ภาพ: A.C.T. Alejandre · <a href="https://commons.wikimedia.org/wiki/File:Rainbow_eucalyptus_at_the_Washington_SyCip_Park.jpg" target="_blank" rel="noopener">CC BY-SA 4.0</a></small></figcaption>
+      </figure>
+      <figure class="photo reveal">
+        <img loading="lazy" referrerpolicy="no-referrer" src="picture/RAINBOWTREE.jpg" data-remote="https://upload.wikimedia.org/wikipedia/commons/thumb/4/4b/RAINBOWTREE.jpg/960px-RAINBOWTREE.jpg" alt="เปลือกยูคาลิปตัสสีรุ้งระยะใกล้">
+        <figcaption>เปลือกระยะใกล้ สังเกตหย่อมสีที่อายุต่างกัน
+          <small>ภาพ: Chamaemelum · <a href="https://commons.wikimedia.org/wiki/File:RAINBOWTREE.jpg" target="_blank" rel="noopener">CC BY-SA 4.0</a></small></figcaption>
+      </figure>
+      <figure class="photo reveal">
+        <img loading="lazy" referrerpolicy="no-referrer" src="picture/Eucalyptus_deglupta_Phlippines_05.jpg" data-remote="https://upload.wikimedia.org/wikipedia/commons/thumb/7/7b/Eucalyptus_deglupta_Phlippines_05.jpg/960px-Eucalyptus_deglupta_Phlippines_05.jpg" alt="ต้นยูคาลิปตัสสีรุ้งทั้งต้น สูงตระหง่าน">
+        <figcaption>ทั้งต้น ลำต้นตรงและสูงมาก
+          <small>ภาพ: P1898 · <a href="https://commons.wikimedia.org/wiki/File:Eucalyptus_deglupta_Phlippines_05.jpg" target="_blank" rel="noopener">CC BY 4.0</a></small></figcaption>
+      </figure>
+    </div>
+
+    <div class="places">
+      <div class="place reveal">
+        <span class="tag" style="background:#4CAF50">ถิ่นกำเนิด</span>
+        <h3>ขึ้นเองตามธรรมชาติ</h3>
+        <ul>
+          <li><b>🇵🇭 ฟิลิปปินส์</b><span>เกาะมินดาเนา จุดเหนือสุดของถิ่นกำเนิด</span></li>
+          <li><b>🇮🇩 อินโดนีเซีย</b><span>สุลาเวสี หมู่เกาะโมลุกกะ (รวมเซรัม) และหมู่เกาะซุนดาน้อย</span></li>
+          <li><b>🇵🇬 ปาปัวนิวกินี</b><span>เกาะนิวกินี และนิวบริเตน (หมู่เกาะบิสมาร์ก)</span></li>
+        </ul>
+        <p class="hint">อยู่ระหว่างละติจูดราว 9°N ถึง 11°S ในป่าฝนเขตร้อนที่ราบต่ำ</p>
+      </div>
+      <div class="place reveal">
+        <span class="tag" style="background:#2196F3">พบได้ในปัจจุบัน</span>
+        <h3>ที่ที่นำไปปลูก</h3>
+        <ul>
+          <li><b>🌺 ฮาวาย สหรัฐฯ</b><span>นำเข้าตั้งแต่ปี 1929 ที่ Wahiawa Botanic Garden (โออาฮู) ปัจจุบันขึ้นเองได้บนเกาะคาวาอีและโออาฮู และปลูกไว้บนเกาะเมาอิ</span></li>
+          <li><b>🏙️ ฟิลิปปินส์</b><span>นอกจากในป่า ยังปลูกเป็นไม้ประดับในสวนสาธารณะ เช่น Washington SyCip Park กรุงมะนิลา</span></li>
+          <li><b>🌴 ฟลอริดา สหรัฐฯ</b><span>มีปลูกในพื้นที่ทางใต้ของรัฐ</span></li>
+          <li><b>🌏 เขตร้อนทั่วโลก</b><span>ปลูกเป็นสวนป่าเพื่อเอาเนื้อไม้ (ส่วนใหญ่ทำเยื่อกระดาษ) ในหลายประเทศเขตร้อนและกึ่งร้อน</span></li>
+        </ul>
+      </div>
+    </div>
+    <p class="hint reveal">ข้อมูลจาก Kew Plants of the World Online, University of Hawaiʻi CTAHR และ Plants of Hawaii · ต้นที่ปลูกนอกถิ่นกำเนิดมักมีสีจางกว่าต้นในถิ่นเดิม</p>
+  </div>
+</section>
+
+<!-- QUIZ -->
+<section class="light" id="quiz">
+  <div class="wrap">
+    <div class="reveal" style="text-align:center">
+      <span class="eyebrow">ควิซ 3 ข้อ</span>
+      <h2>เช็กความเข้าใจกันหน่อย</h2>
+    </div>
+    <div class="quiz" id="quizBox"></div>
+    <p class="score" id="score"></p>
+  </div>
+</section>
+
+<!-- 6. FINAL CTA -->
+<section class="dark final" id="share">
+  <div class="wrap reveal">
+    <span class="eyebrow">ส่งต่อความว้าว</span>
+    <h2 style="font-size:clamp(2rem,5vw,3.4rem)">ครั้งหน้าที่เห็นต้นไม้สีรุ้ง<br><span class="grad">ให้คิดว่ากำลังดูนาฬิกาอยู่</span></h2>
+    <p class="lead">แต่ละแถบสีบอกว่าเปลือกตรงนั้นอายุเท่าไร ลองแชร์ให้เพื่อนอ่าน หรือไปดูต้นจริงที่สวนพฤกษศาสตร์ใกล้บ้าน (ในไทยก็มีปลูกไว้ในบางที่)</p>
+    <div class="row">
+      <button class="btn" id="shareBtn">แชร์หน้านี้</button>
+      <a class="btn ghost" href="#top">กลับขึ้นด้านบน ↑</a>
+    </div>
+    <p class="toast" id="toast" aria-live="polite"></p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p>สื่อการเรียนรู้เพื่อการศึกษา · กราฟิกทั้งหมดสร้างด้วย CSS/SVG · ชื่อวิทยาศาสตร์ <em class="sci">Eucalyptus deglupta</em> Blume (วงศ์ Myrtaceae) · ลำดับสีของเปลือกเป็นการสังเกตทั่วไป สีและระยะเวลาจริงต่างกันไปในแต่ละต้นและแต่ละสภาพแวดล้อม</p>
+  </div>
+</footer>
+
+<script>
+// Hero bark strips
+(function(){
+  const g=document.getElementById('strips'), cols=['#4CAF50','#2196F3','#7E57C2','#FF7043','#A1402C','#6fbf5a','#3f8fd8','#c0603e'];
+  let x=-20, seed=11; const rnd=()=>{seed=(seed*9301+49297)%233280;return seed/233280};
+  while(x<320){const w=10+rnd()*34; let y=-30;
+    while(y<430){const h=60+rnd()*160; const r=document.createElementNS('http://www.w3.org/2000/svg','rect');
+      r.setAttribute('x',x);r.setAttribute('y',y);r.setAttribute('width',w+2);r.setAttribute('height',h+2);
+      r.setAttribute('fill',cols[Math.floor(rnd()*cols.length)]);g.appendChild(r);y+=h;}
+    x+=w;}
+})();
+
+// Reveal
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+// Cards tap toggle (mobile)
+document.querySelectorAll('.card').forEach(c=>c.addEventListener('click',()=>c.classList.toggle('open')));
+
+// Age slider
+const stops=[[0,[76,175,80]],[25,[33,150,243]],[50,[126,87,194]],[75,[255,112,67]],[100,[161,64,44]]];
+const stages=[["① เขียวสด","เปลือกเพิ่งลอก มีคลอโรฟิลล์เต็มที่"],["② อมฟ้า","โดนอากาศและแสง ผิวเปลือกเริ่มเปลี่ยน"],["③ ม่วง","คลอโรฟิลล์สลายตัว เห็นสีของสารอื่นในเปลือก"],["④ ส้ม","ออกซิเดชันกับแทนนิน ทำให้สีอุ่นขึ้น"],["⑤ แดงน้ำตาล","แก่เต็มที่ เตรียมลอกออก แล้วเริ่มวงจรใหม่"]];
+const age=document.getElementById('age'),patch=document.getElementById('patch'),sn=document.getElementById('stageName'),sd=document.getElementById('stageDesc'),steps=[...document.querySelectorAll('.step')];
+function mix(v){for(let i=0;i<stops.length-1;i++){const[a,ca]=stops[i],[b,cb]=stops[i+1];if(v<=b){const t=(v-a)/(b-a);return ca.map((c,k)=>Math.round(c+(cb[k]-c)*t))}}return stops[4][1]}
+function upd(){const v=+age.value,c=mix(v);patch.style.backgroundColor=`rgb(${c})`;const i=Math.min(4,Math.round(v/25));sn.textContent=stages[i][0];sd.textContent=stages[i][1];age.setAttribute('aria-valuetext',stages[i][0]);steps.forEach((s,k)=>s.classList.toggle('active',k===i))}
+age.addEventListener('input',upd);upd();
+
+// Quiz
+const Q=[
+ {q:"สีไหนคือเปลือกที่อายุน้อยที่สุด?",o:[["เขียว","#4CAF50"],["ม่วง","#7E57C2"],["แดงน้ำตาล","#A1402C"]],a:0,y:"ถูกต้อง! สีเขียวมาจากคลอโรฟิลล์ในเปลือกที่เพิ่งโผล่ออกมา",n:"ยังไม่ใช่ สีเขียวคือเปลือกที่อายุน้อยที่สุด เพราะคลอโรฟิลล์ยังไม่ทันสลาย"},
+ {q:"ทำไมต้นเดียวกันถึงมีหลายสีพร้อมกัน?",o:[["มีเม็ดสีรุ้งในยีน",""],["ลอกเปลือกเป็นหย่อม คนละเวลา",""],["แมลงพ่นสีใส่",""]],a:1,y:"ใช่เลย! แต่ละหย่อมอายุไม่เท่ากัน สีจึงอยู่คนละขั้น",n:"ไม่ใช่นะ คำตอบคือแต่ละหย่อมลอกคนละเวลา จึงอยู่คนละขั้นของสี"},
+ {q:"E. deglupta พิเศษกว่ายูคาลิปตัสชนิดอื่นตรงไหน?",o:[["ขึ้นในทะเลทรายเท่านั้น",""],["ถิ่นกำเนิดขึ้นไปถึงซีกโลกเหนือ",""],["ไม่มีเปลือก",""]],a:1,y:"เยี่ยม! เป็นยูคาลิปตัสชนิดเดียวที่ขึ้นตามธรรมชาติไปถึงซีกโลกเหนือ (มินดาเนา ฟิลิปปินส์)",n:"เกือบแล้ว มันขึ้นในป่าฝนเขตร้อน และเป็นยูคาลิปตัสชนิดเดียวที่ถิ่นกำเนิดไปถึงซีกโลกเหนือ"}
+];
+let score=0,done=0;const box=document.getElementById('quizBox');
+Q.forEach((it,qi)=>{const d=document.createElement('div');d.className='q reveal in';
+ d.innerHTML=`<h3>${qi+1}. ${it.q}</h3><div class="opts">${it.o.map((o,i)=>`<button class="opt" data-i="${i}">${o[1]?`<span class="dot" style="background:${o[1]}"></span>`:''}${o[0]}</button>`).join('')}</div><p class="ans"></p>`;
+ const ans=d.querySelector('.ans');
+ d.querySelectorAll('.opt').forEach(b=>b.addEventListener('click',()=>{if(d.dataset.done)return;d.dataset.done=1;done++;const i=+b.dataset.i;
+   d.querySelectorAll('.opt')[it.a].classList.add('right');if(i===it.a){score++;ans.textContent='🎉 '+it.y}else{b.classList.add('wrong');ans.textContent='🤔 '+it.n}
+   ans.classList.add('show');if(done===Q.length)document.getElementById('score').textContent=`คุณได้ ${score}/3 ${score===3?'— นักพฤกษศาสตร์สายรุ้งตัวจริง! 🌈':'— ลองเลื่อนขึ้นไปอ่านอีกรอบนะ 🌱'}`}));
+ box.appendChild(d)});
+
+// Photo fallback: local file -> Wikimedia -> placeholder
+document.querySelectorAll(".photo img[data-remote]").forEach(img=>{
+  const fail=()=>{if(img.dataset.tried!=="remote"){img.dataset.tried="remote";img.src=img.dataset.remote;return}
+    const a=img.closest(".photo").querySelector("small a");const d=document.createElement("div");d.className="ph";
+    d.innerHTML="<span>โหลดภาพไม่สำเร็จ</span><a href=\""+a.href+"\" target=\"_blank\" rel=\"noopener\">ดูภาพบน Wikimedia Commons ↗</a>";img.replaceWith(d)};
+  img.addEventListener("error",fail);
+  if(img.complete&&img.naturalWidth===0)fail();
+});
+
+// Share
+document.getElementById('shareBtn').addEventListener('click',async()=>{const t=document.getElementById('toast');
+ try{if(navigator.share){await navigator.share({title:document.title,text:'ต้นไม้ที่ระบายสีด้วยเวลา 🌈',url:location.href});return}
+ await navigator.clipboard.writeText(location.href);t.textContent='คัดลอกลิงก์แล้ว ส่งให้เพื่อนได้เลย!'}catch(e){t.textContent='คัดลอกลิงก์จากแถบที่อยู่ของเบราว์เซอร์ได้เลย'}});
+</script>
+</body>
+</html>
